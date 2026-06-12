@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang cá nhân</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">Mạng Xã Hội Demo</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/">Bảng tin</a>
+            <a class="nav-link active" href="/profile">Trang cá nhân</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4" th:if="${user != null}">
+                <div class="card-body text-center">
+                    <h3 class="card-title text-primary" th:text="${user.username}">My Username</h3>
+                    <p class="text-muted">Tham gia: <span th:text="${user.createdAt}"></span></p>
+                    <div class="d-flex justify-content-around mt-3">
+                        <div><strong>Followers</strong><br/><span th:text="${user.followersCount}">0</span></div>
+                        <div><strong>Following</strong><br/><span th:text="${user.followingCount}">0</span></div>
+                        <div><strong>Posts</strong><br/><span th:text="${user.statusesCount}">0</span></div>
+                    </div>
+                    <span class="badge bg-danger mt-3" th:if="${user.bot}">BOT ACCOUNT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h4 class="mb-3">Bài viết của tôi</h4>
+            <div class="alert alert-info" th:if="${#lists.isEmpty(posts)}">
+                Bạn chưa có bài đăng nào.
+            </div>
+            <div class="card mb-3 border-primary" th:each="post : ${posts}">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted" th:text="${post.createdAt}">Thời gian đăng</h6>
+                    <p class="card-text fs-5" th:text="${post.content}">Nội dung bài viết...</p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <span class="me-3">💬 <span th:text="${post.repliesCount}">0</span></span>
+                    <span class="me-3">🔁 <span th:text="${post.reblogsCount}">0</span></span>
+                    <span>❤️ <span th:text="${post.favouritesCount}">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

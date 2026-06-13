@@ -19,6 +19,9 @@ public class Post {
     private Integer reblogsCount;
     private Integer favouritesCount;
 
+    @Column(name = "image_url")
+    private String imageUrl;
+
     // Liên kết với bảng User để lấy username ra hiển thị
     @ManyToOne
     @JoinColumn(name = "user_id", insertable = false, updatable = false)

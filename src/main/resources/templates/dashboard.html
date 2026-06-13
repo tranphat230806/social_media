@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,43 +13,83 @@
             background-color: #f0f2f5;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
+
         .navbar {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95) !important;
-            box-shadow: 0 2px 4px rgba(0,0,0,.04);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .04);
         }
+
         .card {
             border: none;
             border-radius: 12px;
             transition: all 0.2s ease;
         }
+
         .post-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
         }
+
         .form-control:focus {
             box-shadow: none;
             border-color: #0d6efd;
         }
+
         .interaction-btn {
-            color: #65676b;
-            font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 6px;
-            transition: background 0.2s;
+            color: #536471;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.2s ease;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            font-size: 0.9rem;
         }
+
         .interaction-btn:hover {
             background-color: rgba(0, 0, 0, 0.05);
-            color: #0d6efd;
         }
-        .like-btn:hover { color: #dc3545; }
-        .comment-btn:hover { color: #0d6efd; }
-        .reblog-btn:hover { color: #198754; }
+
+        .like-btn:hover {
+            color: #e0245e;
+            background-color: rgba(224, 36, 94, 0.1);
+        }
+
+        .reblog-btn:hover {
+            color: #17bf63;
+            background-color: rgba(23, 191, 99, 0.1);
+        }
+
+        .save-btn:hover {
+            color: #ffad1f;
+            background-color: rgba(255, 173, 31, 0.1);
+        }
+
+        .share-btn:hover {
+            color: #1da1f2;
+            background-color: rgba(29, 161, 242, 0.1);
+        }
+
+        .post-card {
+            border: none;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: #fff;
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        .post-author:hover {
+            color: #0d6efd !important;
+            text-decoration: underline !important;
+        }
 
         .sticky-sidebar {
             position: sticky;
@@ -56,152 +97,196 @@
         }
     </style>
 </head>
+
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-light sticky-top mb-4">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-4" href="/">
+                <i class="bi bi-cpu-fill me-2"></i> Batl Media
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-line"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto align-items-center">
+                    <a class="nav-link active px-3 fw-semibold text-primary" href="/"><i
+                            class="bi bi-house-door-fill me-1"></i> Bảng tin</a>
+                    <a class="nav-link px-3 fw-semibold text-secondary" href="/profile"><i
+                            class="bi bi-person-circle me-1"></i> Trang cá nhân</a>
+                    <div class="ms-2 ps-2 border-start">
+                        <a class="btn btn-outline-danger btn-sm rounded-pill px-3" href="/logout">
+                            <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
     <div class="container">
-        <a class="navbar-brand fw-bold text-primary fs-4" href="/">
-            <i class="bi bi-cpu-fill me-2"></i> Batl Media
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-line"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <div class="navbar-nav ms-auto align-items-center">
-                <a class="nav-link active px-3 fw-semibold text-primary" href="/"><i class="bi bi-house-door-fill me-1"></i> Bảng tin</a>
-                <a class="nav-link px-3 fw-semibold text-secondary" href="/profile"><i class="bi bi-person-circle me-1"></i> Trang cá nhân</a>
-                <div class="ms-2 ps-2 border-start">
-                    <a class="btn btn-outline-danger btn-sm rounded-pill px-3" href="/logout">
-                        <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</nav>
+        <div class="row">
 
-<div class="container">
-    <div class="row">
-
-        <div class="col-lg-3 d-none d-lg-block">
-            <div class="card p-3 shadow-sm sticky-sidebar">
-                <div class="d-flex align-items-center mb-3">
-                    <div class="bg-primary-subtle text-primary rounded-circle p-2 me-3" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
-                        <i class="bi bi-person-fill fs-4"></i>
-                    </div>
-                    <div>
-                        <h6 class="mb-0 fw-bold text-dark">Xin chào!</h6>
-                        <small class="text-muted">Thành viên hệ thống</small>
-                    </div>
-                </div>
-                <hr class="text-muted my-2">
-                <ul class="nav flex-column gap-1">
-                    <li class="nav-item">
-                        <a class="nav-link active rounded text-primary bg-primary-subtle fw-semibold" href="/">
-                            <i class="bi bi-newspaper me-2"></i> Cập nhật mới nhất
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-secondary rounded" href="/profile">
-                            <i class="bi bi-collection-play me-2"></i> Bài viết của tôi
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="col-lg-6 col-md-12">
-
-            <div class="card mb-4 shadow-sm border-0">
-                <div class="card-body p-4">
-                    <div class="d-flex gap-3 mb-3">
-                        <div class="bg-secondary-subtle rounded-circle d-flex align-items-center justify-content-center text-secondary" style="width: 40px; height: 40px; min-width: 40px;">
-                            <i class="bi bi-pencil-square fs-5"></i>
-                        </div>
-                        <form action="/post" method="POST" class="w-100">
-                            <div class="mb-3">
-                                    <textarea class="form-control border-0 bg-light p-3 rounded-4 fs-6"
-                                              name="content" rows="3"
-                                              placeholder="Bạn đang nghĩ gì thế? Chia sẻ ngay..." required></textarea>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                                <div class="text-muted small">
-                                    <i class="bi bi-globe-americas me-1"></i> Công khai
-                                </div>
-                                <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
-                                    Đăng bài <i class="bi bi-send-fill ms-1 fs-7"></i>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center mb-3 px-1">
-                <h5 class="fw-bold mb-0 text-dark">Khám phá không gian mạng</h5>
-                <span class="badge bg-white text-dark shadow-sm border py-2 px-3 rounded-pill text-muted font-monospace fs-7">
-                        Sắp xếp: Mới nhất
-                    </span>
-            </div>
-
-            <div class="card mb-3 shadow-sm post-card" th:each="post : ${posts}">
-                <div class="card-body p-4">
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="card p-3 shadow-sm sticky-sidebar">
                     <div class="d-flex align-items-center mb-3">
-                        <div class="bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 42px; height: 42px;">
-                            <i class="bi bi-robot fs-5" th:if="${post.user.bot}"></i>
-                            <i class="bi bi-person-check-fill fs-5" th:unless="${post.user.bot}"></i>
+                        <div class="bg-primary-subtle text-primary rounded-circle p-2 me-3"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-person-fill fs-4"></i>
                         </div>
                         <div>
-                            <div class="d-flex align-items-center gap-2">
-                                <h6 class="mb-0 fw-bold text-dark fs-6" th:text="${post.user.username}">Username</h6>
-                            </div>
-                            <small class="text-muted d-block" style="font-size: 0.75rem;">
-                                <i class="bi bi-clock me-1"></i><span th:text="${post.createdAt}">Thời gian</span>
-                            </small>
+                            <h6 class="mb-0 fw-bold text-dark">Xin chào!</h6>
+                            <small class="text-muted">Thành viên hệ thống</small>
                         </div>
                     </div>
+                    <hr class="text-muted my-2">
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link active rounded text-primary bg-primary-subtle fw-semibold" href="/">
+                                <i class="bi bi-newspaper me-2"></i> Cập nhật mới nhất
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary rounded" href="/profile">
+                                <i class="bi bi-collection-play me-2"></i> Bài viết của tôi
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 
-                    <p class="card-text text-dark fs-6 lh-base mb-3 text-break" th:text="${post.content}">
-                        Nội dung bài viết thô...
-                    </p>
+            <div class="col-lg-8 col-md-12">
 
-                    <div class="d-flex justify-content-between border-top pt-2 mt-3 text-muted">
-                            <span class="interaction-btn comment-btn">
-                                <i class="bi bi-chat-text"></i> <span th:text="${post.repliesCount}">0</span>
-                            </span>
-                        <span class="interaction-btn reblog-btn">
-                                <i class="bi bi-arrow-repeat"></i> <span th:text="${post.reblogsCount}">0</span>
-                            </span>
-                        <span class="interaction-btn like-btn">
-                                <i class="bi bi-heart-fill"></i> <span th:text="${post.favouritesCount}">0</span>
-                            </span>
+                <div class="card mb-4 shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex gap-3 mb-3">
+                            <div class="bg-secondary-subtle rounded-circle d-flex align-items-center justify-content-center text-secondary"
+                                style="width: 40px; height: 40px; min-width: 40px;">
+                                <i class="bi bi-pencil-square fs-5"></i>
+                            </div>
+                            <form action="/post" method="POST" class="w-100">
+                                <div class="mb-3">
+                                    <textarea class="form-control border-0 bg-light p-3 rounded-4 fs-6" name="content"
+                                        rows="3" placeholder="Bạn đang nghĩ gì thế? Chia sẻ ngay..."
+                                        required></textarea>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div class="text-muted small">
+                                        <i class="bi bi-globe-americas me-1"></i> Công khai
+                                    </div>
+                                    <button type="submit"
+                                        class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                                        Đăng bài <i class="bi bi-send-fill ms-1 fs-7"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="text-center my-4 text-muted py-3">
-                <i class="bi bi-check2-circle fs-3 d-block mb-1 text-secondary"></i>
-                <small>Bạn đã xem hết bài viết mới nhất rồi!</small>
-            </div>
-
-        </div>
-
-        <div class="col-lg-3 d-none d-lg-block">
-            <div class="card p-4 shadow-sm sticky-sidebar border-start border-3 border-info">
-                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-shield-shaded text-info me-2"></i>Góc Giám Sát Web</h6>
-                <p class="text-muted small lh-sm">
-                    Dữ liệu thô đang được hiển thị trực tiếp từ cấu trúc database <code>mxh_db</code> của bạn.
-                </p>
-                <div class="alert alert-warning p-2 border-0 rounded-3 small mb-0">
-                    <i class="bi bi-lightbulb-fill me-1 text-warning"></i>
-                    <strong>Mẹo Test:</strong> Nhìn vào nhãn <span class="badge bg-danger-subtle text-danger">Nghi vấn Bot</span> để đối chiếu tần suất đăng bài và tương tác của tài khoản đó!
+                <div class="d-flex justify-content-between align-items-center mb-3 px-1">
+                    <h5 class="fw-bold mb-0 text-dark">Khám phá không gian mạng</h5>
+                    <span
+                        class="badge bg-white text-dark shadow-sm border py-2 px-3 rounded-pill text-muted font-monospace fs-7">
+                        Sắp xếp: Mới nhất
+                    </span>
                 </div>
+
+                <div class="card mb-3 shadow-sm post-card" th:each="post : ${posts}">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center me-3"
+                                style="width: 42px; height: 42px;">
+                                <i class="bi bi-robot fs-5" th:if="${post.user.bot}"></i>
+                                <i class="bi bi-person-check-fill fs-5" th:unless="${post.user.bot}"></i>
+                            </div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <h6 class="mb-0 fw-bold fs-6">
+                                        <a th:href="@{/profile/{id}(id=${post.user.id})}"
+                                            class="text-dark text-decoration-none post-author"
+                                            th:text="${post.user.username}">Username</a>
+                                    </h6>
+                                </div>
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <i class="bi bi-clock me-1"></i><span th:text="${post.createdAt}">Thời gian</span>
+                                </small>
+                            </div>
+                        </div>
+
+                        <p class="card-text text-dark fs-6 lh-base mb-3 text-break" th:text="${post.content}">
+                            Nội dung bài viết thô...
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-2 mt-3 text-muted px-2 interactions-container" th:data-post-id="${post.id}">
+                            <span class="interaction-btn save-btn">
+                                <i class="bi bi-bookmark"></i> <span class="save-count" th:text="${post.repliesCount != null ? post.repliesCount : 0}">0</span>
+                            </span>
+                            <span class="interaction-btn reblog-btn">
+                                <i class="bi bi-arrow-repeat"></i> <span class="reblog-count" th:text="${post.reblogsCount != null ? post.reblogsCount : 0}">0</span>
+                            </span>
+                            <span class="interaction-btn share-btn" onclick="alert('Đã chia sẻ lên trang cá nhân!')">
+                                <i class="bi bi-share"></i> <span>Chia sẻ</span>
+                            </span>
+                            <span class="interaction-btn like-btn">
+                                <i class="bi bi-heart"></i> <span class="like-count" th:text="${post.favouritesCount != null ? post.favouritesCount : 0}">0</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center my-4 text-muted py-3">
+                    <i class="bi bi-check2-circle fs-3 d-block mb-1 text-secondary"></i>
+                    <small>Bạn đã xem hết bài viết mới nhất rồi!</small>
+                </div>
+
             </div>
+
+
+
         </div>
-
     </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.interactions-container').forEach(container => {
+                const postId = container.getAttribute('data-post-id');
+
+                // Save
+                container.querySelector('.save-btn').addEventListener('click', () => {
+                    fetch(`/api/post/${postId}/save`, { method: 'POST' })
+                        .then(res => res.text())
+                        .then(count => {
+                            container.querySelector('.save-count').textContent = count;
+                            container.querySelector('.save-btn i').classList.replace('bi-bookmark', 'bi-bookmark-fill');
+                            container.querySelector('.save-btn').style.color = '#ffad1f';
+                        });
+                });
+
+                // Repost
+                container.querySelector('.reblog-btn').addEventListener('click', () => {
+                    fetch(`/api/post/${postId}/repost`, { method: 'POST' })
+                        .then(res => res.text())
+                        .then(count => {
+                            container.querySelector('.reblog-count').textContent = count;
+                            container.querySelector('.reblog-btn').style.color = '#17bf63';
+                        });
+                });
+
+                // Like
+                container.querySelector('.like-btn').addEventListener('click', () => {
+                    fetch(`/api/post/${postId}/like`, { method: 'POST' })
+                        .then(res => res.text())
+                        .then(count => {
+                            container.querySelector('.like-count').textContent = count;
+                            container.querySelector('.like-btn i').classList.replace('bi-heart', 'bi-heart-fill');
+                            container.querySelector('.like-btn').style.color = '#e0245e';
+                        });
+                });
+            });
+        });
+    </script>
 </body>
+
 </html>

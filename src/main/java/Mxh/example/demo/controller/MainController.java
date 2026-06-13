@@ -1,6 +1,5 @@
 package Mxh.example.demo.controller;
 
-
 import Mxh.example.demo.models.Post;
 import Mxh.example.demo.models.User;
 import Mxh.example.demo.repository.PostRepository;
@@ -29,7 +28,8 @@ public class MainController {
     @GetMapping("/")
     public String dashboard(HttpSession session, Model model) {
         String userId = (String) session.getAttribute("USER_ID");
-        if (userId == null) return "redirect:/login"; // Chưa đăng nhập thì đuổi ra login
+        if (userId == null)
+            return "redirect:/login"; // Chưa đăng nhập thì đuổi ra login
 
         List<Post> otherPeoplesPosts = postRepository.findByUserIdNotOrderByCreatedAtDesc(userId);
         model.addAttribute("posts", otherPeoplesPosts);
@@ -39,7 +39,8 @@ public class MainController {
     @GetMapping("/profile")
     public String profile(HttpSession session, Model model) {
         String userId = (String) session.getAttribute("USER_ID");
-        if (userId == null) return "redirect:/login";
+        if (userId == null)
+            return "redirect:/login";
 
         List<Post> myPosts = postRepository.findByUserIdOrderByCreatedAtDesc(userId);
         User me = userRepository.findById(userId).orElse(null);
@@ -48,10 +49,35 @@ public class MainController {
         model.addAttribute("user", me);
         return "profile";
     }
+
+    @GetMapping("/profile/{id}")
+    public String viewUserProfile(@org.springframework.web.bind.annotation.PathVariable String id, HttpSession session,
+            Model model) {
+        String currentUserId = (String) session.getAttribute("USER_ID");
+        if (currentUserId == null)
+            return "redirect:/login";
+
+        if (id.equals(currentUserId)) {
+            return "redirect:/profile";
+        }
+
+        List<Post> userPosts = postRepository.findByUserIdOrderByCreatedAtDesc(id);
+        User user = userRepository.findById(id).orElse(null);
+
+        if (user == null) {
+            return "redirect:/"; // user not found
+        }
+
+        model.addAttribute("posts", userPosts);
+        model.addAttribute("user", user);
+        return "profile";
+    }
+
     @PostMapping("/post")
     public String createPost(@RequestParam String content, HttpSession session) {
         String userId = (String) session.getAttribute("USER_ID");
-        if (userId == null) return "redirect:/login";
+        if (userId == null)
+            return "redirect:/login";
 
         // 1. Tạo bài viết mới
         Post newPost = new Post();
@@ -78,5 +104,41 @@ public class MainController {
 
         // Chuyển hướng về trang cá nhân để user thấy bài vừa đăng
         return "redirect:/profile";
+    }
+
+    @PostMapping("/api/post/{id}/like")
+    @org.springframework.web.bind.annotation.ResponseBody
+    public String likePost(@org.springframework.web.bind.annotation.PathVariable String id) {
+        Post post = postRepository.findById(id).orElse(null);
+        if (post != null) {
+            post.setFavouritesCount((post.getFavouritesCount() != null ? post.getFavouritesCount() : 0) + 1);
+            postRepository.save(post);
+            return String.valueOf(post.getFavouritesCount());
+        }
+        return "0";
+    }
+
+    @PostMapping("/api/post/{id}/repost")
+    @org.springframework.web.bind.annotation.ResponseBody
+    public String repostPost(@org.springframework.web.bind.annotation.PathVariable String id) {
+        Post post = postRepository.findById(id).orElse(null);
+        if (post != null) {
+            post.setReblogsCount((post.getReblogsCount() != null ? post.getReblogsCount() : 0) + 1);
+            postRepository.save(post);
+            return String.valueOf(post.getReblogsCount());
+        }
+        return "0";
+    }
+
+    @PostMapping("/api/post/{id}/save")
+    @org.springframework.web.bind.annotation.ResponseBody
+    public String savePost(@org.springframework.web.bind.annotation.PathVariable String id) {
+        Post post = postRepository.findById(id).orElse(null);
+        if (post != null) {
+            post.setRepliesCount((post.getRepliesCount() != null ? post.getRepliesCount() : 0) + 1);
+            postRepository.save(post);
+            return String.valueOf(post.getRepliesCount());
+        }
+        return "0";
     }
 }

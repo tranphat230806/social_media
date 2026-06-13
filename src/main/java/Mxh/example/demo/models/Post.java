@@ -1,4 +1,5 @@
 package Mxh.example.demo.models;
+
 import jakarta.persistence.*;
 import lombok.Data;
 
